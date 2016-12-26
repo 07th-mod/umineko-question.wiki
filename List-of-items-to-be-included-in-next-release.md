@@ -1,4 +1,4 @@
-Apologies if there is already some kind of listing but I didn't see it anywhere...
+Apologies if there is already some kind of listing but I didn't see it anywhere. Script changes should probably be submitted via pull requests, this is mainly for media changes which require updating the media zip files.
 
 High Priority
 - bmp\background\mainbuilding\mvip_1e.png should use PS3 image, see [Issue 32](https://github.com/07th-mod/umineko-question/issues/32)  (wasn't included in V1.1 update)
