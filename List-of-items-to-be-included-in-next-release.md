@@ -1,4 +1,4 @@
-List of items to be included in next update
+Apologies if there is already some kind of listing but I didn't see it anywhere...
 
 High Priority
 - bmp\background\mainbuilding\mvip_1e.png should use PS3 image, see [Issue 32](https://github.com/07th-mod/umineko-question/issues/32)  (wasn't included in V1.1 update)
