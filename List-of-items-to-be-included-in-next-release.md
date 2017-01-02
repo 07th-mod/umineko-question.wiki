@@ -9,4 +9,4 @@ Low Priority
 - add custom icon for .exe file, see [Issue #50](https://github.com/07th-mod/umineko-question/issues/50)
 
 Misc
-- during graphics unzipping, two files are replaced, umineko_op.mpg and umineko_op3.mpg
+- during graphics unzipping on a fresh install, two files are replaced, umineko_op.mpg and umineko_op3.mpg
