@@ -2,8 +2,11 @@ Apologies if there is already some kind of listing but I didn't see it anywhere.
 
 High Priority
 - bmp\background\mainbuilding\mvip_1e.png should use PS3 image, see [Issue 32](https://github.com/07th-mod/umineko-question/issues/32)  (wasn't included in V1.1 update)
+- "small_graphics_fix.rar" is mistakenly (?) included in the graphics patch file. I checked and it seems it has already been applied.
 
 Low Priority
 - bmp\efe\ware.png should use PS3 image, see [this comment](https://github.com/07th-mod/umineko-question/issues/38#issuecomment-269167825)
 - add custom icon for .exe file, see [Issue #50](https://github.com/07th-mod/umineko-question/issues/50)
 
+Misc
+- during graphics unzipping, two files are replaced, umineko_op.mpg and umineko_op3.mpg
