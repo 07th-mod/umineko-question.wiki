@@ -8,7 +8,6 @@ High Priority
 
 Low Priority
 - bmp\efe\ware.png should use PS3 image, see [this comment](https://github.com/07th-mod/umineko-question/issues/38#issuecomment-269167825)
-- add custom icon for .exe file, see [Issue #50](https://github.com/07th-mod/umineko-question/issues/50)
 
 Misc
 - during graphics unzipping on a fresh install, two files are replaced, umineko_op.mpg and umineko_op3.mpg
