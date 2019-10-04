@@ -4,7 +4,7 @@ Nscripter has the ability to call a callback function just before text is displa
 
 You set the callback function with the "pretextgosub" function - in the game script, the code appears as `pretextgosub *pretext`. This binds the `*pretext` function to be called just before a text chunk is displayed.
 
-The `*pretext` function calls the `*check_new_page_required` function, which does all the work. You can ignore any other code in the `*pretext` function.
+The `*pretext` function calls the `*check_new_page_required` function, which does all the work. You can ignore all other code in the `*pretext` function.
 
 ## Description of the *check_new_page_required function
 
@@ -32,7 +32,7 @@ The `%adv_call_state` is set via the `*adv_mode_on` and `*adv_mode_off` function
 
 The `%advMode` variable is set directly in the mod menu.
 
-### 2. %disable_adv_clear
+### 2. %disable_adv_clear (is ADV mode disabled from inside a voicewait/voiceclear call?)
 
 This variable only exists so that the voicewait/voiceclear functions work correctly. In these functions, a dummy `^!d0^/` is inserted to force the display of text. The text clearing can interfere with this, so while inside the voicewait/voiceclear functions, clearing is disabled.
 
@@ -43,7 +43,7 @@ This variable/check is not required if the voicewait/voiceclear functions are no
 if %disable_adv_clear == 1 return
 ```
 
-### 3. Language Check
+### 3. Language Check (Is the text being displayed the same language as the current language?)
 
 When Ponscripter executes the *pretextgosub callback, it will actually run on both the japanese and english lines, effectively running it twice. I added a check (copied from existing code) which immediately exits the *check_new_page_required function if the 'wrong' language text is being displayed.
 
@@ -55,7 +55,7 @@ getreadlang %cur_read_lang
 if %cur_read_lang != %cur_language return
 ```
 
-### 4. Text wrapping check
+### 4. Text wrapping check (Are more than 2 lines on the screen?)
 
 The text wrapping logic is quite dumb - it just checks whether more than 2 lines are currently on the screen.
 
