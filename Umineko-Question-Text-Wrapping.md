@@ -1,10 +1,10 @@
 The Umineko Question ADV mode "text wrapping" works by calling the built in `textclear` function at the appropriate time. `textclear` clears any text currently on the screen. It's not really proper text wrapping - it just prevents the text overflowing the ADV box.
 
-Nscripter has the ability to call a callback function just before text is displayed (afaik, before each text chunk split by a newline, clickwait (@), or pagewait (\\). This callback is where the "text wrapping" check and clearing occurs.
+Nscripter has the ability to call a callback function just before text is displayed (afaik, before each text chunk split by a newline, clickwait (@), or pagewait (\\)). This callback is where the "text wrapping" check and clearing occurs.
 
 You set the callback function with the "pretextgosub" function - in the game script, the code appears as `pretextgosub *pretext`. This binds the `*pretext` function to be called just before a text chunk is displayed.
 
-There is some existing code I didn't add in the *pretext function, but the only important function call is the `check_new_page_required` function call, described below
+The `*pretext` function calls the `*check_new_page_required` function, which does all the work. You can ignore any other code in the `*pretext` function.
 
 ## Description of the *check_new_page_required function
 
