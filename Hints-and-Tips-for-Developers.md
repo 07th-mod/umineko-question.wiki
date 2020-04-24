@@ -1,3 +1,5 @@
+## How to get debug/error output from the game
+
 If you start the game with `Umineko1to4 --debug`, it will open the following folder in windows explorer:
 
 `C:\Users\[CURRENT_USER]\AppData\Roaming\Ponscripter`
