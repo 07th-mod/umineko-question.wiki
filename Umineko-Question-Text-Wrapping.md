@@ -1,3 +1,5 @@
+**disclaimer from drojf: the script may have changed slightly from when this was written, but most of the information should be correct.**
+
 The Umineko Question ADV mode "text wrapping" works by calling the built in `textclear` function at the appropriate time. `textclear` clears any text currently on the screen. It's not really proper text wrapping - it just prevents the text overflowing the ADV box.
 
 Nscripter has the ability to call a callback function just before text is displayed (afaik, before each text chunk split by a newline, clickwait (@), or pagewait (\\)). This callback is where the "text wrapping" check and clearing occurs.
