@@ -1,2 +1,1 @@
- * Graphics are fixed at 1707x960. There are a few ways of getting true 1080p, however we do not support these methods
- * Some effects and menus might not be working correctly (will be fixed later)
+Check the currently active Issues and [Umineko FAQ](http://07th-mod.com/wiki/Umineko/Umineko-Part-0-TroubleShooting-and-FAQ/) for known issues: 
