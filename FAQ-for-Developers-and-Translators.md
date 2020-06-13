@@ -47,3 +47,39 @@ Since ponscripter contains freetype but no font layout library, it may not suppo
 If this is indeed the issue, we can try doing an NFC conversion in ponscripter, which will convert the second method into the first for all characters that have a precomposed version (you still couldn't display ź, or thai script, but at least most European languages should work)
 
 (Another game library that has this issue: https://github.com/pygame/pygame/issues/1436)
+
+## Determining BGM filenames/song names from the script
+
+### Eng/Japanese Song name from File Name
+If you want to find a file based on its file name
+- search for
+`*BGM_List                      ;ミュージックデータパス一覧` to get to the BGM Code table
+    - Look up the filename in the table to get the number (code) of the song. 
+- Then search for `;それぞれの曲のルーチンに飛ぶ` in the script to get to the bgm mode table
+    - look up your code in this table, and determine which `*bgm_mode_[SONG NAME]` label the song goes to.
+- If you then search the label, it will show the english/japanese name of the song as it appears in the music box.
+
+### File Name from Eng/Japanese Song Name
+
+If you want to find a filename from the english/japanese name
+- search the english/japanese name until you find a Title: (the names of the song), then copy the japanese name from there. 
+- Search the script for the japanese name to get something like `mov ?bgmm[%3801][bm_n],%3802 : mov $%3802,"胡散の香り" ;曲名`. Then just above it, just after it says something like `mov ?bgmm[%3802][bm_t]`, it will list a number - that is the bgm code as it appears in the `*BGM_List` table. 
+- Navigate to the `*BGM_List` table and lookup the code to get the filename.
+
+### BGM Mode Play Length
+
+( see https://steamcommunity.com/app/639490/discussions/0/2440335959623297733/ )
+
+If you look in the game script (the "0.utf" file) for "黄泉津比良坂" (Yomitsu Hirasaka Corruption), you'll find the following lines:
+
+```	
+        mov ?bgmm[%3801][bm_c],184		;曲の割り当て番号（チャンネル）
+	mov ?bgmm[%3801][bm_t],172000		;曲の長さ
+	add %3802,204 ;3746+204=3950番(3999まで使用可能？？)
+	mov ?bgmm[%3801][bm_n],%3802 : mov $%3802,"黄泉津比良坂_C" ;曲名
+```
+
+The second line above with the `bm_t` '172000' is corresponds to the track length ("曲の長さ" means "length of song"). However the value is wrong here - the track is 291 seconds long, but it the script says it's 172 seconds (172000 milliseconds).
+
+If you change the value to 291000 (291 seconds), it might fix the problem, but I haven't tested it.
+
