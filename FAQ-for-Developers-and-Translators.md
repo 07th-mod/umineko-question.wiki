@@ -50,6 +50,12 @@ If this is indeed the issue, we can try doing an NFC conversion in ponscripter, 
 
 ## Determining BGM filenames/song names from the script
 
+### File Name from game text
+
+Type some text from Umineko no Naku Koro ni to figure out the song that plays at this moment. 
+
+https://umineko-song-searcher.herokuapp.com/
+
 ### Eng/Japanese Song name from File Name
 If you want to find a file based on its file name
 - search for
